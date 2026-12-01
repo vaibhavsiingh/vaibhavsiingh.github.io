@@ -12,12 +12,12 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/vaibhav-singh-iitb/",
     // Leave empty to hide the resume button.
     resume: "https://drive.google.com/file/d/1j7FHgwqvv5myCCsJDXUy-0QysTORaofQ/view?usp=sharing",
-    tagline: "I make computers go fast. Sometimes they even listen.",
-    role: "CS @ IIT Bombay · systems · LLM inference",
+    tagline: "I build fast systems: kernels, compilers and LLM inference.",
+    role: "CS @ IIT Bombay · incoming SWE @ Graviton",
 };
 
 export const about =
-    "I'm a CS undergrad at IIT Bombay who likes living close to the metal. I write kernels (the OS kind and the CUDA kind), squeeze LLMs until they run faster, build compilers, and occasionally convince packets to skip the kernel entirely. When I'm not doing that, I'm doing Codeforces.";
+    "I'm a CS undergrad at IIT Bombay working on systems and LLM inference. I've written OS kernels and CUDA kernels, built a compiler and a kernel-bypass load balancer, and I'm currently researching sparse attention for long-context LLM serving.";
 
 export const stats = [
     { value: "AIR 100", label: "JEE Advanced, out of 250k+" },
@@ -41,7 +41,7 @@ export const featured: Project[] = [
     {
         part: "SPEC-DEC / 2026",
         title: "Speculative Decoding",
-        blurb: "A tiny model guesses, a big model checks. Everyone goes home early.",
+        blurb: "A small draft model proposes tokens and a large model verifies them in one pass.",
         stat: { value: "3.5×", label: "faster than baseline" },
         points: [
             "Fine-tuned Qwen2.5-0.5B as a draft model for Qwen2.5-7B, 92% token acceptance",
@@ -67,7 +67,7 @@ export const featured: Project[] = [
     {
         part: "CUDA-LLM / 2026",
         title: "LLM Inference in CUDA",
-        blurb: "Hand-rolled GEMM and FlashAttention kernels, because cuBLAS can't have all the fun.",
+        blurb: "Hand-written GEMM and FlashAttention kernels for transformer inference.",
         stat: { value: "1.87×", label: "faster token generation" },
         points: [
             "Tiled, coalesced matmul kernels matching cuBLAS performance",
@@ -93,7 +93,7 @@ export const featured: Project[] = [
     {
         part: "SCLP / 2026",
         title: "Compiler for a C-like Language",
-        blurb: "Text goes in, MIPS assembly comes out. Usually the right MIPS assembly.",
+        blurb: "A full compiler pipeline from source to MIPS assembly.",
         stat: { value: "C → MIPS", label: "end to end" },
         points: [
             "Flex/Bison front end with type checking and scope resolution",
@@ -107,7 +107,7 @@ export const featured: Project[] = [
         part: "XV6 / 2025",
         title: "Hacking on xv6",
         blurb: "Teaching a tiny Unix new tricks: COW fork, demand paging and threads.",
-        stat: { value: "0", label: "kernel panics (eventually)" },
+        stat: { value: "COW", label: "fork + demand paging" },
         points: [
             "Copy-on-write fork and demand-paged virtual memory",
             "Kernel threads, semaphores, barriers and a priority + time-slice scheduler",
@@ -161,12 +161,6 @@ export const others: MiniProject[] = [
         link: "https://github.com/vaibhavsiingh/2-VASS-Reachability",
     },
     {
-        title: "Agentic Code Benchmark",
-        note: "Evaluating how coding agents recover from failure",
-        tags: ["LLMs", "Eval"],
-        link: "https://github.com/vaibhavsiingh/agentic-code-benchmark",
-    },
-    {
         title: "polycheck-runner",
         note: "VS Code extension for a polyregular model checker",
         tags: ["TypeScript"],
@@ -183,6 +177,14 @@ export const others: MiniProject[] = [
 export type Job = { when: string; org: string; role: string; where: string; points: string[]; badge?: string };
 
 export const experience: Job[] = [
+    {
+        when: "2027",
+        org: "Graviton Research Capital",
+        role: "Software Engineer",
+        where: "Full-time",
+        badge: "incoming",
+        points: [],
+    },
     {
         when: "May – Jul 2026",
         org: "Goldman Sachs",
@@ -279,4 +281,4 @@ export const skills = [
     "NumPy",
 ];
 
-export const stickers = ["ask me about Warsaw", "currently: sparse attention", "it works on my machine"];
+export const stickers = ["ask me about Warsaw", "currently: chilling", "it works on my machine"];

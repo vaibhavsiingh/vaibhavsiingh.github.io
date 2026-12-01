@@ -59,11 +59,13 @@ export function Experience() {
                         </h3>
                         <div className="job-role">{j.role}</div>
                         <div className="job-where">{j.where}</div>
-                        <ul>
-                            {j.points.map((p) => (
-                                <li key={p}>{p}</li>
-                            ))}
-                        </ul>
+                        {j.points.length > 0 && (
+                            <ul>
+                                {j.points.map((p) => (
+                                    <li key={p}>{p}</li>
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 ))}
             </div>
