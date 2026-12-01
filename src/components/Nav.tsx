@@ -13,7 +13,12 @@ export function Nav({ onTerminal }: Props) {
                 <a href="#experience" className="hide-sm">
                     experience
                 </a>
-                <a href="#contact">contact</a>
+                <a href="/blog/">
+                    blog<span className="nav-new">beta</span>
+                </a>
+                <a href="#contact" className="hide-sm">
+                    contact
+                </a>
                 {profile.resume && (
                     <a href={profile.resume} target="_blank" rel="noreferrer">
                         resume

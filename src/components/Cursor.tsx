@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { isTouch } from "../lib/motion";
+import { isTouch } from "../lib/env";
 
 /** A blob that trails the pointer, grows over links and takes the current section's accent colour. */
 export function Cursor() {
