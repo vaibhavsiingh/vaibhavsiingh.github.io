@@ -19,12 +19,23 @@ function useSlug() {
     return slug;
 }
 
+type GoatCounter = { count?: (vars: { path: string; title?: string }) => void };
+
+/** Records a page view in GoatCounter, waiting a little for its async script to load. */
+function countView(path: string, title: string, tries = 20) {
+    const gc = (window as unknown as { goatcounter?: GoatCounter }).goatcounter;
+    if (gc?.count) gc.count({ path, title });
+    else if (tries > 0) setTimeout(() => countView(path, title, tries - 1), 250);
+}
+
 export function Blog() {
     const slug = useSlug();
     const post = posts.find((p) => p.slug === slug);
 
     useEffect(() => {
         document.title = post ? `${post.title} · ${profile.name}` : `Blog · ${profile.name}`;
+        // count each post as its own page, e.g. /blog/hello-world
+        countView(post ? `/blog/${post.slug}` : "/blog/", document.title);
     }, [post]);
 
     return (
