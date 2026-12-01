@@ -49,9 +49,19 @@ export function Hero() {
                     metal.current.style.transform = `translate(-50%, ${(1 - o) * 30}px)`;
                 }
             },
+        });
+        // keep rendering while any part of the hero is on screen, not just while it's pinned,
+        // otherwise the canvas freezes mid-frame as it scrolls away
+        const visible = ScrollTrigger.create({
+            trigger: section.current,
+            start: "top bottom",
+            end: "bottom top",
             onToggle: (self) => setActive(self.isActive),
         });
-        return () => st.kill();
+        return () => {
+            st.kill();
+            visible.kill();
+        };
     }, []);
 
     const sayName = () => {
@@ -70,7 +80,7 @@ export function Hero() {
                             <HeroCanvas
                                 state={state}
                                 active={active}
-                                count={isSmallScreen ? 5000 : 11000}
+                                count={isSmallScreen ? 6500 : 14000}
                                 word={profile.first}
                             />
                         </Suspense>
@@ -82,9 +92,9 @@ export function Hero() {
                 )}
 
                 <h2 className="hero-metal display" ref={metal}>
-                    i live close
+                    &ldquo;cool particle
                     <br />
-                    to the <em>metal.</em>
+                    <em>animation.</em>&rdquo;
                 </h2>
 
                 <div className="hero-overlay" ref={intro}>

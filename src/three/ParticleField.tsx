@@ -95,7 +95,9 @@ export function ParticleField({ count, word, state }: Props) {
     const points = useRef<THREE.Points>(null);
     const material = useRef<THREE.ShaderMaterial>(null);
     const { viewport, gl } = useThree();
-    const mouse = useRef({ target: new THREE.Vector2(99, 99), current: new THREE.Vector2(99, 99), strength: 0 });
+    // raw client coords of the pointer; mapped onto the canvas every frame so scrolling with a
+    // still mouse moves the cursor relative to the particles instead of dragging the dent along
+    const mouse = useRef({ x: 0, y: 0, down: false, current: new THREE.Vector2(99, 99), target: new THREE.Vector2(99, 99) });
 
     const geometry = useMemo(() => {
         const random = rng(11);
@@ -155,12 +157,11 @@ export function ParticleField({ count, word, state }: Props) {
 
     useEffect(() => {
         const onMove = (e: PointerEvent) => {
-            const x = (e.clientX / window.innerWidth) * 2 - 1;
-            const y = -(e.clientY / window.innerHeight) * 2 + 1;
-            mouse.current.target.set(x, y);
-            mouse.current.strength = 1;
+            mouse.current.x = e.clientX;
+            mouse.current.y = e.clientY;
+            mouse.current.down = true;
         };
-        const onLeave = () => (mouse.current.strength = 0);
+        const onLeave = () => (mouse.current.down = false);
         const onUp = (e: PointerEvent) => e.pointerType === "touch" && onLeave();
         window.addEventListener("pointermove", onMove);
         document.addEventListener("pointerleave", onLeave);
@@ -198,9 +199,12 @@ export function ParticleField({ count, word, state }: Props) {
         g.position.y = THREE.MathUtils.damp(g.position.y, -tilt * viewport.height * 0.12, 5, delta);
 
         const m = mouse.current;
+        const r = gl.domElement.getBoundingClientRect();
+        const inside = m.down && m.x >= r.left && m.x <= r.right && m.y >= r.top && m.y <= r.bottom;
+        if (m.down) m.target.set(((m.x - r.left) / r.width) * 2 - 1, -((m.y - r.top) / r.height) * 2 + 1);
         m.current.lerp(m.target, 1 - Math.exp(-delta * 10));
         (u.uMouse.value as THREE.Vector2).set((m.current.x * viewport.width) / 2, (m.current.y * viewport.height) / 2);
-        u.uMouseStrength.value = THREE.MathUtils.damp(u.uMouseStrength.value, m.strength, 4, delta);
+        u.uMouseStrength.value = THREE.MathUtils.damp(u.uMouseStrength.value, inside ? 1 : 0, 4, delta);
     });
 
     return (
